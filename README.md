@@ -1,46 +1,144 @@
-# Student Management
+# Student Management System
 
-A Spring Boot REST API for managing students and courses. It uses Java 21, Maven, Spring Data JPA, MySQL, and Spring Security.
+A RESTful Student Management System built using **Java, Spring Boot, Spring Data JPA, Spring Security, and MySQL**. This application allows users to manage student records and their associated courses through REST APIs.
+
+## Features
+
+- Create and retrieve student records
+- Manage student information (name and email)
+- Associate multiple courses with a student
+- Manage course details (course name and credits)
+- MySQL database integration using Spring Data JPA
+- Automatic ID generation
+- Request validation
+- HTTP Basic Authentication using Spring Security
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Java | Backend programming |
+| Spring Boot | Application framework |
+| Spring Data JPA | Database operations |
+| Spring Security | Authentication and authorization |
+| MySQL | Relational database |
+| Maven | Dependency management |
+| REST API | Client-server communication |
+
+## Project Structure
+
+```text
+student-management/
+├── src/
+│   ├── main/
+│   │   ├── java/com/example/ucs067/studentmanagement/
+│   │   │   ├── config/
+│   │   │   ├── controller/
+│   │   │   ├── entity/
+│   │   │   ├── repository/
+│   │   │   ├── service/
+│   │   │   └── StudentManagementApplication.java
+│   │   └── resources/
+│   │       └── application.properties
+│   └── test/
+├── .gitignore
+├── pom.xml
+└── README.md
+```
+
+*Note: Update the folder names above if your actual package structure differs.*
 
 ## Requirements
 
-- Java 21
+- Java (version compatible with your Spring Boot configuration)
 - MySQL
-- A MySQL database named `studentdb`
+- Maven
 
-## Run locally
+## Setup and Installation
 
-1. Create the database in MySQL:
-
-   ```sql
-   CREATE DATABASE studentdb;
-   ```
-
-2. Copy `.env.example` to `.env` and set your local MySQL username, MySQL password, and application login credentials. Keep `.env` private; it is ignored by Git.
-
-3. Start the app from the project folder:
-
-   ```bash
-   # Windows
-   .\mvnw.cmd spring-boot:run
-
-   # macOS or Linux
-   ./mvnw spring-boot:run
-   ```
-
-The server starts on `http://localhost:8081`. Hibernate is currently configured to update the schema automatically when the app starts.
-
-## Push this project to GitHub
-
-Create an empty repository on GitHub, then run these commands from this folder. Replace the URL with the repository URL GitHub gives you:
+### 1. Clone the repository
 
 ```bash
-git add .
-git status
-git commit -m "Prepare student management project"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-git push -u origin main
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd student-management
 ```
 
-Before committing, check `git status` and make sure `.env` is not listed. The committed `.env.example` contains placeholders only.
+### 2. Create the MySQL database
+
+```sql
+CREATE DATABASE studentdb;
+```
+
+### 3. Configure environment variables
+
+Set the following environment variables before running the application:
+
+| Variable | Description |
+|---|---|
+| DB_USERNAME | MySQL username |
+| DB_PASSWORD | MySQL password |
+| APP_USERNAME | Application login username |
+| APP_PASSWORD | Application login password |
+
+### 4. Run the application
+
+Using Maven:
+
+```bash
+mvn spring-boot:run
+```
+
+The application will start at:
+
+```text
+http://localhost:8081
+```
+
+## API Endpoints
+
+Base URL: `http://localhost:8081`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/hello` | Test endpoint |
+| GET | `/students/{id}` | Retrieve a student by ID |
+| POST | `/students` | Create a new student |
+
+**Authentication:** HTTP Basic Authentication is enabled. Only explicitly permitted endpoints can be accessed without authentication.
+
+### Example: Create a Student
+
+**POST** `/students`
+
+Request Body:
+
+```json
+{
+  "name": "Karan Verma",
+  "email": "karan@example.com"
+}
+```
+
+## Database Relationship
+
+A student can have multiple courses.
+
+- One Student → Many Courses
+- Each Course → One Student
+
+This relationship is implemented using JPA's `@OneToMany` and `@ManyToOne` annotations.
+
+## Future Improvements
+
+- Update and delete student records
+- Complete CRUD operations for courses
+- Pagination and sorting
+- Improved exception handling
+- Role-based authorization
+- API documentation using Swagger/OpenAPI
+
+## Author
+
+**M**
+
+Student Management System — built as a learning project to explore Java backend development and REST APIs.
